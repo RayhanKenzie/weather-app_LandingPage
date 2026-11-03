@@ -19,6 +19,65 @@ navigation?.querySelectorAll("a").forEach((link) => {
 const year = document.querySelector("#current-year");
 if (year) year.textContent = String(new Date().getFullYear());
 
+const header = document.querySelector(".site-header");
+const scrollProgress = document.querySelector(".scroll-progress");
+if (header || scrollProgress) {
+  let scrollTicking = false;
+  const updateScrollUI = () => {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
+    if (scrollProgress) {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
+      scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
+      scrollProgress.classList.toggle("is-active", progress > 0.004);
+    }
+    scrollTicking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScrollUI);
+    }
+  }, { passive: true });
+
+  window.addEventListener("resize", updateScrollUI, { passive: true });
+  updateScrollUI();
+}
+
+const heroArt = document.querySelector(".hero-art");
+const finePointer = window.matchMedia("(pointer: fine)").matches;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (heroArt && finePointer && !reduceMotion) {
+  let pointerX = 0;
+  let pointerY = 0;
+  let pointerTicking = false;
+  const applyParallax = () => {
+    heroArt.style.setProperty("--px", pointerX.toFixed(3));
+    heroArt.style.setProperty("--py", pointerY.toFixed(3));
+    pointerTicking = false;
+  };
+
+  heroArt.addEventListener("pointermove", (event) => {
+    const rect = heroArt.getBoundingClientRect();
+    pointerX = (event.clientX - rect.left) / rect.width - 0.5;
+    pointerY = (event.clientY - rect.top) / rect.height - 0.5;
+    if (!pointerTicking) {
+      pointerTicking = true;
+      window.requestAnimationFrame(applyParallax);
+    }
+  });
+
+  heroArt.addEventListener("pointerleave", () => {
+    pointerX = 0;
+    pointerY = 0;
+    if (!pointerTicking) {
+      pointerTicking = true;
+      window.requestAnimationFrame(applyParallax);
+    }
+  });
+}
+
 const revealItems = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const observer = new IntersectionObserver((entries, currentObserver) => {
