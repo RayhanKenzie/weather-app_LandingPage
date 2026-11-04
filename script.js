@@ -21,6 +21,9 @@ if (year) year.textContent = String(new Date().getFullYear());
 
 const header = document.querySelector(".site-header");
 const scrollProgress = document.querySelector(".scroll-progress");
+const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')]
+  .map((link) => ({ link, section: link.hash ? document.querySelector(link.hash) : null }))
+  .filter((item) => item.section);
 if (header || scrollProgress) {
   let scrollTicking = false;
   const updateScrollUI = () => {
@@ -30,6 +33,20 @@ if (header || scrollProgress) {
       const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
       scrollProgress.style.transform = `scaleX(${progress.toFixed(4)})`;
       scrollProgress.classList.toggle("is-active", progress > 0.004);
+    }
+    if (navLinks.length) {
+      const probe = window.innerHeight * 0.45;
+      let activeLink = null;
+      navLinks.forEach(({ section }) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= probe && rect.bottom >= probe) activeLink = section;
+      });
+      navLinks.forEach(({ link, section }) => {
+        const isCurrent = section === activeLink;
+        link.classList.toggle("is-current", isCurrent);
+        if (isCurrent) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
     }
     scrollTicking = false;
   };
