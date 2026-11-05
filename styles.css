@@ -256,8 +256,6 @@ h2 { margin-bottom: 15px; font-size: clamp(35px, 4vw, 50px); line-height: 1.2; }
 .closing-actions { justify-content: center; }
 .button-light { color: var(--blue-deep); background: white; }
 .button-light:hover { background: #f1f7fd; box-shadow: 0 8px 20px rgb(16 67 119 / 15%); }
-.button-outline { border: 1px solid rgb(255 255 255 / 40%); color: white; background: rgb(255 255 255 / 7%); }
-.button-outline:hover { background: rgb(255 255 255 / 16%); }
 .closing-sun { position: absolute; top: -225px; right: calc(50% - 400px); width: 570px; height: 570px; border: 1px solid rgb(255 255 255 / 14%); border-radius: 50%; box-shadow: 0 0 0 54px rgb(255 255 255 / 4%), 0 0 0 110px rgb(255 255 255 / 3%); }
 .closing-sky span { position: absolute; bottom: -34px; width: 240px; height: 75px; border-radius: 50%; background: rgb(255 255 255 / 8%); filter: blur(1px); }
 .closing-sky span:nth-child(1) { left: 7%; }
@@ -346,8 +344,8 @@ h2 { margin-bottom: 15px; font-size: clamp(35px, 4vw, 50px); line-height: 1.2; }
 .button:active, .nav-cta:active { transform: translateY(0) scale(.98); }
 .screen-suncloud { rotate: calc(var(--px, 0) * 8deg); transition: rotate .4s ease-out; }
 .button, .nav-cta { position: relative; overflow: hidden; }
-.button-primary::after, .button-light::after, .button-outline::after, .nav-cta::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 38%), transparent); transform: skewX(-18deg) translateX(-140%); transition: transform .6s ease; pointer-events: none; }
-.button-primary:hover::after, .button-light:hover::after, .button-outline:hover::after, .nav-cta:hover::after { transform: skewX(-18deg) translateX(420%); }
+.button-primary::after, .button-light::after, .nav-cta::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 38%), transparent); transform: skewX(-18deg) translateX(-140%); transition: transform .6s ease; pointer-events: none; }
+.button-primary:hover::after, .button-light:hover::after, .nav-cta:hover::after { transform: skewX(-18deg) translateX(420%); }
 .button span[aria-hidden="true"], .nav-cta span, .text-link span { display: inline-block; transition: transform .25s ease; }
 .button:hover span[aria-hidden="true"], .nav-cta:hover span, .text-link:hover span { transform: translate(3px, -3px); }
 
