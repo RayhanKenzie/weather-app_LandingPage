@@ -477,7 +477,7 @@ h1 span,
 }
 @media (max-width: 680px) {
   html { scroll-padding-top: 82px; }
-  .site-header { padding-top: 10px; }
+  .site-header { background-clip: content-box; }
   .product::before, .capabilities::before, .forecast::before, .simple::before { animation: none; }
   .shell { width: calc(100% - 40px); }
   .nav { height: 66px; }
